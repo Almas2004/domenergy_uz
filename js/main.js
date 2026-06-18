@@ -44,8 +44,8 @@ if (zoomableImages.length) {
   lightbox.className = "lightbox";
   lightbox.setAttribute("role", "dialog");
   lightbox.setAttribute("aria-modal", "true");
-  lightbox.setAttribute("aria-label", "Увеличенное изображение");
-  lightbox.innerHTML = '<button class="lightbox-close" type="button" aria-label="Закрыть">×</button><img alt="">';
+  lightbox.setAttribute("aria-label", "Kattalashtirilgan rasm");
+  lightbox.innerHTML = '<button class="lightbox-close" type="button" aria-label="Yopish">×</button><img alt="">';
   document.body.appendChild(lightbox);
 
   const lightboxImage = lightbox.querySelector("img");
@@ -53,7 +53,7 @@ if (zoomableImages.length) {
 
   const openLightbox = (image) => {
     lightboxImage.src = image.src;
-    lightboxImage.alt = image.alt || "Увеличенное изображение";
+    lightboxImage.alt = image.alt || "Kattalashtirilgan rasm";
     lightbox.classList.add("is-open");
     document.body.style.overflow = "hidden";
     closeButton.focus();
@@ -68,7 +68,7 @@ if (zoomableImages.length) {
   zoomableImages.forEach((image) => {
     image.setAttribute("tabindex", "0");
     image.setAttribute("role", "button");
-    image.setAttribute("aria-label", "Открыть изображение крупнее");
+    image.setAttribute("aria-label", "Rasmni kattaroq ochish");
 
     image.addEventListener("click", () => openLightbox(image));
     image.addEventListener("keydown", (event) => {
